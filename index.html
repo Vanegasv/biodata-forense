@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>ciberseguridad</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BioData Analytics — Caso Forense</title>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#04060a;
+    --panel:#071019;
+    --accent-cyan:#00e5ff;
+    --accent-green:#00ff88;
+    --muted:#94a3b8;
+    --card:#0f151a;
+    --border:#132028;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Source Code Pro", monospace;
+    background:linear-gradient(180deg,var(--bg),#02040a);
+    color:#d3fbff;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Layout */
+  .app {
+    display:flex;
+    min-height:100vh;
+    gap:24px;
+    max-width:1300px;
+    margin:18px auto;
+    padding:18px;
+  }
+
+  /* Sidebar */
+  .sidebar{
+    width:260px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    position:sticky;
+    top:18px;
+    height:calc(100vh - 36px);
+    overflow:auto;
+  }
+
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  .brand .logo {
+    width:48px;height:48px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent-green),var(--accent-cyan));
+    display:grid;place-items:center;font-weight:700;color:#032023;
+  }
+  .brand .title{
+    font-size:18px;color:var(--accent-cyan);font-weight:700;
+    line-height:1;
+  }
+  .brand .sub{ font-size:12px;color:var(--muted);margin-top:4px }
+
+  nav.menu{ display:flex;flex-direction:column; gap:8px; margin-top:12px }
+  nav.menu a{
+    display:flex;align-items:center;gap:10px;
+    padding:10px;border-radius:8px;color:var(--muted);text-decoration:none;
+    border:1px solid transparent; transition:all .14s ease;
+    font-weight:600;font-size:14px;
+  }
+  nav.menu a:hover{
+    color:var(--accent-cyan);
+    transform:translateX(6px);
+    background:linear-gradient(90deg, rgba(0,229,255,0.03), rgba(0,255,136,0.01));
+    border-color: rgba(0,229,255,0.06);
+  }
+
+  .meta { margin-top:14px; font-size:13px; color:var(--muted) }
+  .meta strong{ color:var(--accent-green) }
+
+  /* Content */
+  .content{ flex:1; min-width:0 } /* important for flex overflow handling */
+
+  .hero{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border:1px solid var(--border);
+    padding:20px;border-radius:12px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.6);
+    margin-bottom:16px;
+  }
+
+  .eyebrow{ font-size:12px;color:var(--muted);letter-spacing:1px }
+  .title {
+    font-family:"Source Code Pro", monospace;
+    color:var(--accent-cyan);
+    font-size:20px; /* título pequeño */
+    margin:8px 0 6px 0;
+    font-weight:700;
+  }
+  .subtitle{ color:#9feff8; margin-bottom:10px; font-size:13px }
+
+  /* Card sections */
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:18px;border-radius:12px;margin-bottom:16px;
+  }
+  h2{ font-family:"Source Code Pro", monospace;color:var(--accent-cyan);font-size:15px;margin:0 0 10px 0 }
+  p{ color:#bfeff4; margin:0 0 12px 0; line-height:1.6; font-size:14px }
+
+  /* iframe wrapper */
+  .frame-wrap{ margin-top:10px; border-radius:8px; overflow:hidden; border:1px solid rgba(0,229,255,0.06) }
+  .frame-wrap iframe{ width:100%; height:420px; display:block; border:0; background:#000 }
+
+  /* code block style */
+  pre{
+    background:linear-gradient(90deg, rgba(0,0,0,0.36), rgba(255,255,255,0.01));
+    padding:14px;border-radius:8px;color:#d1fff7;overflow:auto;border:1px solid rgba(0,229,255,0.04);
+    font-family:"Source Code Pro", monospace;font-size:13px;
+  }
+
+  /* resource buttons */
+  .links{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px }
+  .btn {
+    padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;
+    color:var(--accent-cyan); background:transparent; border:1px solid rgba(0,229,255,0.06);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{ transform:translateY(-4px); box-shadow:0 18px 50px rgba(0,229,255,0.06) }
+
+  /* responsive adjustments */
+  @media (max-width:1000px){
+    .app{ padding:12px; max-width:100%; }
+    .sidebar{ position:relative; width:100%; height:auto; display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; }
+    .brand{ gap:10px }
+    nav.menu{ flex-direction:row; flex-wrap:wrap; gap:6px; margin-top:8px }
+    nav.menu a{ padding:8px 10px; font-size:13px }
+    .content{ margin-top:12px }
+    .frame-wrap iframe{ height:320px }
+  }
+
+  @media (max-width:640px){
+    .title{ font-size:18px }
+    pre{ font-size:12px }
+  }
+
+  /* custom scrollbar for sidebar (optional) */
+  .sidebar::-webkit-scrollbar{ width:8px }
+  .sidebar::-webkit-scrollbar-track{ background:transparent }
+  .sidebar::-webkit-scrollbar-thumb{ background:rgba(0,229,255,0.08); border-radius:8px }
+
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="logo">BD</div>
+        <div>
+          <div class="title">BioData Analytics</div>
+          <div class="sub">Forense & Respuesta a Incidentes</div>
+        </div>
+      </div>
+
+      <nav class="menu" role="menu" aria-label="Secciones">
+        <a href="#intro">Inicio</a>
+        <a href="#analisis">Análisis Forense</a>
+        <a href="#documento">Documento Técnico</a>
+        <a href="#codigo">Código Técnico</a>
+        <a href="#normas">Normas ISO / NIST</a>
+        <a href="#presentacion">Presentación</a>
+        <a href="#recursos">Recursos</a>
+      </nav>
+
+      <div class="meta" aria-hidden="true">
+        Estado: <strong>Investigación</strong><br/>
+        Última actualización: <strong>2025-11-13</strong>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content" role="main">
+      <!-- HERO -->
+      <section class="hero card" id="intro" tabindex="0">
+        <div class="eyebrow">CASO 5 — ANÁLISIS FORENSE</div>
+        <div class="title">Investigación Forense de Rootkit — BioData Analytics</div>
+        <div class="subtitle">Documentación técnica, evidencia y demostraciones integradas — visón avanzada</div>
+        <p style="color:#9feff8;margin-top:8px;">
+          Este portal consolida la documentación y resultados del análisis forense ejecutado tras la detección
+          de actividad anómala en un servidor crítico. Aquí encontrarás la investigación técnica completa, 
+          IOCs, la demostración de código usada para detección inicial y las guías de remediación alineadas con ISO y NIST.
+        </p>
+      </section>
+
+      <!-- ANALISIS -->
+      <section id="analisis" class="card" tabindex="0">
+        <h2>Análisis Forense Avanzado</h2>
+        <p>
+          La investigación incluyó adquisición de memoria (RAM imaging), volcado forense de disco, análisis con Volatility y
+          comparación de hashes de binarios con repositorios de confianza. Se detectaron indicadores de rootkit tipo LKM,
+          modificación de la SSDT y técnicas DKOM (Direct Kernel Object Manipulation) para ocultamiento de procesos.
+        </p>
+        <p>
+          Se realizaron análisis de tráfico (PCAP) que revelaron patrones de beaconing a dominios externos y evidencias de persistencia
+          mediante scripts ofuscados en cron y unidades de systemd alteradas para ejecución automática.
+        </p>
+      </section>
+
+      <!-- DOCUMENTO -->
+      <section id="documento" class="card" tabindex="0">
+        <h2>Documento Técnico</h2>
+        <p>
+          El informe técnico detalla la cronología del incidente, metodología forense, evidencia recopilada, análisis de impacto,
+          y el plan de remediación aplicado. Incluye verificaciones de integridad, logs correlacionados y recomendaciones técnicas.
+        </p>
+
+        <div class="links">
+          <a class="btn" href="https://drive.google.com/file/d/1wPDoIoEAXdrpgysboCBeyHt7U8w247sC/view?usp=sharing" target="_blank" rel="noopener">📄 Abrir Documento Técnico</a>
+        </div>
+      </section>
+
+      <!-- CODIGO -->
+      <section id="codigo" class="card" tabindex="0">
+        <h2>Código Técnico — Detección y Registro de IOCs</h2>
+        <p>
+          Fragmento de script usado como apoyo para detectar procesos y conexiones sospechosas. En producción se recomienda
+          integrar con SIEM/EDR y no dejar logs locales sin protección.
+        </p>
+
+        <pre><code>import psutil, datetime, json
+
+LOG_FILE = "/tmp/reporte_forense.log"
+
+def log(entry):
+    now = datetime.datetime.utcnow().isoformat() + "Z"
+    with open(LOG_FILE,"a") as f:
+        f.write(json.dumps({"ts":now,"entry":entry}) + "\n")
+
+SUSPECT_NAMES = ["rootkitd","hiddenproc","kernel_upd"]
+
+for p in psutil.process_iter(['pid','name','exe','username']):
+    try:
+        name = (p.info['name'] or "").lower()
+        if any(s in name for s in SUSPECT_NAMES):
+            log({"type":"process","pid":p.info['pid'],"name":p.info['name']})
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        continue
+
+for c in psutil.net_connections(kind='inet'):
+    if c.raddr and c.raddr.ip not in ["192.168.0.1","10.0.0.1"]:
+        log({"type":"conn","laddr":str(c.laddr),"raddr":str(c.raddr)})</code></pre>
+
+        <div class="links">
+          <a class="btn" href="https://drive.google.com/file/d/1qTROMHjNcGCPIPYZy8nfPc-ORN5sE88I/view?usp=sharing" target="_blank" rel="noopener">💾 Descargar Código (Repo)</a>
+        </div>
+      </section>
+
+      <!-- NORMAS -->
+      <section id="normas" class="card" tabindex="0">
+        <h2>Normas ISO / NIST Aplicables</h2>
+        <p><strong>ISO/IEC 27001 (SGSI):</strong> Implementar políticas de gestión de riesgos, roles, monitoreo continuo y respuesta a incidentes (Anexo A: controles relevantes).</p>
+        <p><strong>ISO/IEC 27002:</strong> Controles operativos: logging (A.12.4), protección frente a malware (A.12.6), gestión de parches (A.12.6.1) y control de cambios (A.12.1).</p>
+        <p><strong>ISO/IEC 27035:</strong> Gestión de incidentes: procedimientos para preparación, detección/analisis, contención, erradicación y recuperación.</p>
+        <p><strong>NIST Cybersecurity Framework (CSF):</strong> Mapear las actividades a Identify–Protect–Detect–Respond–Recover; definir playbooks con integraciones SIEM/EDR.</p>
+      </section>
+
+      <!-- PRESENTACION -->
+      <section id="presentacion" class="card" tabindex="0">
+        <h2>Presentación Integrada</h2>
+        <p>Consulta la presentación del caso directamente en la página.</p>
+
+        <div class="frame-wrap">
+          <iframe src="https://docs.google.com/presentation/d/11HPzA4ZAPIbncUQazAX_UVoXqR731SXs/embed?start=false&loop=false&delayms=3000" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <!-- RECURSOS -->
+      <section id="recursos" class="card" tabindex="0">
+        <h2>Recursos</h2>
+        <p>Accede a los materiales del proyecto y descargas:</p>
+        <div class="links">
+          <a class="btn" href="https://docs.google.com/presentation/d/11HPzA4ZAPIbncUQazAX_UVoXqR731SXs/edit?usp=sharing" target="_blank" rel="noopener">📊 Presentación (Drive)</a>
+          <a class="btn" href="https://drive.google.com/file/d/1wPDoIoEAXdrpgysboCBeyHt7U8w247sC/view?usp=sharing" target="_blank" rel="noopener">📄 Documento Técnico</a>
+          <a class="btn" href="https://drive.google.com/file/d/1qTROMHjNcGCPIPYZy8nfPc-ORN5sE88I/view?usp=sharing" target="_blank" rel="noopener">💾 Código (Repo)</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
